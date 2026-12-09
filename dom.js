@@ -27,3 +27,24 @@ console.log(headerTitle.innerText);
 // textContent returns ALL text in the element, including text hidden with
 // display:none, so it includes "(secret)". innerText only returns the text
 // that is actually visible on the page, so it leaves "(secret)" out.
+// Task 8: make every list item's text navy (loop over the collection)
+const listItems = document.getElementsByClassName("list-group-item");
+for (let i = 0; i < listItems.length; i++) {
+  listItems[i].style.color = "navy";
+}
+
+// Task 9: log how many li elements are on the page
+console.log(document.getElementsByTagName("li").length);
+
+// Task 10: put "e.g. Milk" in the text box and change the button text to "Add"
+document.querySelector('input[type="text"]').value = "e.g. Milk";
+document.querySelector('input[type="submit"]').value = "Add";
+
+// Task 11: make the last list item bold
+document.querySelector("li:last-child").style.fontWeight = "bold";
+
+// Task 12: stripe the list (odd items light grey)
+const oddItems = document.querySelectorAll("li:nth-child(odd)");
+oddItems.forEach(function (item) {
+  item.style.backgroundColor = "#f0f0f0";
+});
