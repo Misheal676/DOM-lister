@@ -48,3 +48,21 @@ const oddItems = document.querySelectorAll("li:nth-child(odd)");
 oddItems.forEach(function (item) {
   item.style.backgroundColor = "#f0f0f0";
 });
+// Task 13 (bonus): forEach on getElementsByClassName
+try {
+  document.getElementsByClassName("list-group-item").forEach(function (item) {
+    console.log(item.textContent);
+  });
+} catch (error) {
+  console.log("Error:", error.message);
+}
+
+// Fix: convert the collection to an array first
+Array.from(document.getElementsByClassName("list-group-item")).forEach(function (item) {
+  console.log(item.textContent);
+});
+// getElementsByClassName returns an HTMLCollection, which does not have a
+// forEach method, so calling it gives "forEach is not a function".
+// querySelectorAll returns a NodeList, which does have forEach.
+// To fix it, I convert the HTMLCollection to an array with Array.from(),
+// or loop over it with a normal for loop.
